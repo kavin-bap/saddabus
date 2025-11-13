@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String
+  phone    String
+  email    String  @unique
+  password String
+  provider String
+}
+
+model Bus {
+  id               Int     @id @default(autoincrement())
+  bus_number       String  @unique
+  route_start      String
+  route_end        String
+  seats_total      Int
+  seats_available  Int
+}
+
+model BusStatus {
+  id                   Int      @id @default(autoincrement())
+  bus_id               Int
+  timestamp            DateTime @default(now())
+  lat                  Float
+  lng                  Float
+  occupancy_percentage Float
+  eta                  String
+}
+
+model Driver {
+  driver_id    Int     @id @default(autoincrement())
+  name         String
+  phone        String
+  pin          String
+  shift_status String
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  user_id   Int
+  bus_id    Int
+  type      String
+  timestamp DateTime @default(now())
+}
